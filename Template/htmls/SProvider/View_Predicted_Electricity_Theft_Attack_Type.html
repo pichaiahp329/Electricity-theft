@@ -1,0 +1,88 @@
+{% extends 'SProvider/Header.html' %}
+{% block researchblock %}
+
+
+<link rel="icon" href="images/icon.png" type="image/x-icon" />
+
+	<link href="https://fonts.googleapis.com/css?family=Lobster" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css?family=Righteous" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Fredoka+One" rel="stylesheet">
+
+
+
+		<style>
+			body {background-color:#000000;}
+			.container-fluid {padding:50px;}
+			.container{padding:50px;   }
+			#title{font-family: sans-serif;
+}
+			.text-uppercase{
+			font-family: sans-serif;
+
+			}
+			
+		.style1 {
+	color: #7700ff;
+	font-weight: bold;
+}
+        </style>
+
+	<body>
+	<div class="container-fluid">
+		<div class="container">
+
+			<div class="row">
+				<div class="col-md-5">
+ 					<form role="form" method="POST" >
+						{% csrf_token %}
+						<fieldset style="border-radius: 12px;">
+							<p align="center" class="text-uppercase pull-center style1">View Electricity Theft Attack Detection Type  !!! </p>
+                            <hr>
+                            <div >
+                               <table border="5" align="center" style="border-radius: 12px;">
+                               <tr>
+                                 <td ><div align="center" class="style1"><span class=>Rid</span></div></td>
+<td ><div align="center" class="style1"><span class=>Cid</span></div></td>
+<td ><div align="center" class="style1"><span class=>DateTime</span></div></td>
+<td ><div align="center" class="style1"><span class=>gender</span></div></td>
+<td ><div align="center" class="style1"><span class=>age</span></div></td>
+<td ><div align="center" class="style1"><span class=>Consumption_Units</span></div></td>
+<td ><div align="center" class="style1"><span class=>Billing_days</span></div></td>
+<td ><div align="center" class="style1"><span class=>On_peak</span></div></td>
+<td ><div align="center" class="style1"><span class=>Off_peak</span></div></td>
+                                 <td ><div align="center" class="style1"><span class=>Prediction</span></div></td>
+                      </tr>
+                            {% for object in list_objects %}
+                      <tr>
+                   <td  style="color:rgb(0, 102, 255); font-size:20px; font-family:fantasy" >{{object.Rid}}</td>
+<td  style="color:rgb(0, 102, 255); font-size:20px; font-family:fantasy" >{{object.Cid}}</td>
+<td  style="color:rgb(0, 102, 255); font-size:20px; font-family:fantasy" >{{object.DateTime}}</td>
+<td  style="color:rgb(0, 102, 255); font-size:20px; font-family:fantasy" >{{object.gender}}</td>
+<td  style="color:rgb(0, 102, 255); font-size:20px; font-family:fantasy" >{{object.age}}</td>
+<td  style="color:rgb(0, 102, 255); font-size:20px; font-family:fantasy" >{{object.Consumption_Units}}</td>
+<td  style="color:rgb(0, 102, 255); font-size:20px; font-family:fantasy" >{{object.Billing_days}}</td>
+<td  style="color:rgb(0, 102, 255); font-size:20px; font-family:fantasy" >{{object.On_peak}}</td>
+<td  style="color:rgb(0, 102, 255); font-size:20px; font-family:fantasy" >{{object.Off_peak}}</td>
+                    <td  style="color:rgb(0, 102, 255); font-size:20px; font-family:fantasy" >{{object.Prediction}}</td>
+                        </tr>
+
+                                        {% endfor %}
+                      </table>
+
+                            </div>
+
+
+
+
+						</fieldset>
+					</form>
+				</div>
+
+				<div class="col-md-2">
+					<!-------null------>
+				</div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+    <tr>

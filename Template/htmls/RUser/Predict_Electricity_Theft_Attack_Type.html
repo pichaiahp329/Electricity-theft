@@ -1,0 +1,166 @@
+{% extends 'RUser/design.html' %}
+{% block userblock %}
+
+
+<link rel="icon" href="images/icon.png" type="image/x-icon" />
+
+	<link href="https://fonts.googleapis.com/css?family=Lobster" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css?family=Righteous" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Fredoka+One" rel="stylesheet">
+
+
+
+		<style>
+			body {background-color:#000000;}
+			.container-fluid {padding:50px;}
+			.container{padding:50px;   }
+			#title{font-family: 'Fredoka One', cursive;
+}
+			.text-uppercase{
+			font-family: 'Righteous', cursive;
+
+			}
+
+		.style1 {
+	
+	font-weight: bold;
+}
+.style6 {
+	font-size: 24px;
+	color: #FFFF00;
+	
+}
+        .style7 {font-size: 14px}
+.style11 {color: #1aad1a;  }
+#input{
+  
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        outline: none;
+        padding: 5px;
+        transition: border-color 0.3s;
+    }
+
+    #input:focus {
+        border-color: #66afe9;
+        box-shadow: 0 0 2px rgba(102, 175, 233, 0.5);
+    }
+.submit{
+  border-radius: 7px;
+  background-color:white;
+  color:black;
+}
+.submit:hover{
+  background-color:green;
+  
+}
+        </style>
+
+	<body>
+	<div class="container-fluid">
+		<div class="container">
+
+			<div class="row">
+				<div class="col-md-5">
+
+                   <form role="form" method="POST" >
+						{% csrf_token %}
+						<fieldset>
+							<p class="text-uppercase pull-center style1">PREDICTION OF ELECTRICITY THEFT DETECTION TYPE !!! </p>
+                            <hr>
+
+                                {% csrf_token %}
+                                <table width="568" align="center">
+                                  <tr>
+                                    <td height="44" "><div align="center" class="style11"><span class="style2">Enter </span> Rid </div></td>
+                                    <td><input name="Rid" id="input" text" value="" required></td>
+                                  </tr>
+                                  <tr>
+                                    <td height="44" "><div align="center" class="style11"><span class="style2">Enter </span> Cid</div></td>
+                                    <td><input id="input" name="Cid" type="text" value="" required></td>
+                                  </tr>
+                                  <tr>
+                                    <td height="44" "><div align="center" class="style11"><span class="style2">Enter </span> DateTime</div></td>
+                                    <td><input id="input" name="DateTime" type="text" value="" required></td>
+                                  </tr>
+                                  <tr>
+                                    <td height="44" "><div align="center" class="style11"><span class="style2">Enter </span> Gender</div></td>
+                                    <td><select style="border-radius: 7px;" name="gender" >
+                                      <option>--- Select ---</option>
+                                      <option>M</option>
+                                      <option>F</option>
+                                    </select>
+                                    </td>
+                                  </tr>
+                                  <tr>
+                                    <td height="44" "><div align="center" class="style11"><span class="style2">Enter </span> Age</div></td>
+                                    <td><input id="input" name="age" type="text" value="" required></td>
+                                  </tr> 
+                                  <tr>
+                                    <td height="44" "><div align="center" class="style11"><span class="style2">Enter </span>Consumption_Units</div></td>
+                                    <td><input id="input" name="Consumption_Units" type="text" value="" required></td>
+                                  </tr>
+                                  <tr>
+                                    <td height="44" "><div align="center" class="style11"><span class="style2">Enter </span> Billing_days</div></td>
+                                    <td><input id="input" name="Billing_days" type="text" value="" required></td>
+                                  </tr>
+                                  <tr>
+                                    <td height="44" "><div align="center" class="style11"><span class="style2">Enter </span> On_peak</div></td>
+                                    <td><input id="input" name="On_peak" type="text" value="" required></td>
+                                  </tr>
+                                  <tr>
+                                    <td width="287" height="44" "><div align="center" class="style11"><span class="style2">Enter Off_peak </span></div></td>
+                                    <td width="269"><input id="input" name="Off_peak" type="text" value="" required></td>
+                                  </tr>
+  <td><p>&nbsp; </p>
+          <p>
+            <input name="submit" type="submit" class="submit" value="Predict">
+        </p></td>
+  </tr>
+                                </table>
+					 </fieldset>
+				  </form>
+
+
+ 					<form role="form" method="POST" >
+						{% csrf_token %}
+						<fieldset>
+
+                            <hr>
+                            <div>
+                              <table width="738" height="56" border="0" align="center" >
+                                    <tr><td width="370" "><div align="center"><span class="style6"><span class="style7">ELECTRICITY THEFT  DETECTION TYPE</span> ::</span> </div></td>
+
+
+
+                                      {% if objs == 'Detected Electricity Theft Attack' %}
+
+                                      <td width="311" bgcolor="" style="color:red; font-size:20px; font-family:fantasy" ><div align="center">{{objs}}</div></td>
+
+									{% else %}
+
+										 <td width="311" bgcolor="" style="color:green; font-size:20px; font-family:fantasy">
+        <div align="center">{{objs}}</div>
+    </td>							{% endif %}
+                                    </tr>
+                      </table>
+
+
+
+                            </div>
+
+
+
+
+						</fieldset>
+					</form>
+				</div>
+
+				<div class="col-md-2">
+					<!-------null------>
+				</div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+    <tr>

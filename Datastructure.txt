@@ -1,0 +1,32 @@
+Robust Data Driven Analysis for Electricity Theft Attack Resilient Power Grid
+
+Classification, electricity theft detection, smartgrid, smart meter data.
+
+
+Robust_Data_Driven_Analysis
+
+
+robust_data_driven_analysis
+
+
+
+
+
+detect_electricity_theft_attack
+
+
+
+Rid	
+Cid	
+DateTime	
+gender	
+age	
+Consumption_Units	
+Billing_days	
+On_peak	
+Off_peak	
+Prediction
+
+
+
+Artificial Neural Network
